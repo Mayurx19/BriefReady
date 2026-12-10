@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="nordic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+document.documentElement.classList.add("js");
+try {
+  const savedTheme = localStorage.getItem("briefready_theme");
+  if (savedTheme && ["midnight", "nordic", "editorial"].includes(savedTheme)) {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+  }
+} catch (e) {}
+</script>
+<title>BriefReady — Turn a vague request into a brief you can trust</title>
+<style>
+/* =========================================================
+   ARCHITECTURAL STUDIO / PRECISION COMMAND THEME TOKENS
+   ========================================================= */
+:root, [data-theme="nordic"] {
+  --bg: #101010;
+  --surface: #1A1A1A;
+  --surface-2: #222222;
+  --ink: #F4F4F4;
+  --muted: #A1A1A1;
+  --line: rgba(165, 165, 165, 0.18);
+  --line-strong: rgba(147, 147, 147, 0.42);
+  --grid-dot: rgba(165, 165, 165, 0.12);
+  --accent: #5B5B5B;
+  --accent-hover: #757575;
+  --accent-soft: rgba(126, 126, 126, 0.16);
+  --cyan: #9C9C9C;
+  --on-accent: #FFFFFF;
+  --shadow: 0 18px 44px -16px rgba(10, 10, 10, 0.72);
+
+  /* High-Contrast Semantic Tokens */
+  --ok: #FFFFFF;
+  --ok-bg: rgba(110, 110, 110, 0.14);
+  --ok-bd: rgba(110, 110, 110, 0.38);
+
+  --warn: #CCCCCC;
+  --warn-bg: rgba(138, 138, 138, 0.15);
+  --warn-bd: rgba(138, 138, 138, 0.40);
+
+  --miss: #999999;
+  --miss-bg: rgba(134, 134, 134, 0.14);
+  --miss-bd: rgba(134, 134, 134, 0.38);
+
+  --r: 14px;
+  color-scheme: dark;
+}
+
+[data-theme="nordic"] {
+  --bg: #FAFAFA;
+  --surface: #FFFFFF;
+  --surface-2: #F4F4F4;
+  --ink: #171717;
+  --muted: #535353;
+  --line: #E7E7E7;
+  --line-strong: rgba(108, 108, 108, 0.35);
+  --grid-dot: rgba(27, 27, 27, 0.08);
+  --accent: #4C4C4C;
+  --accent-hover: #3F3F3F;
+  --accent-soft: rgba(108, 108, 108, 0.09);
+  --cyan: #656565;
+  --on-accent: #FFFFFF;
+  --shadow: 0 14px 34px -14px rgba(27, 27, 27, 0.12);
+
+  --ok: #666666;
+  --ok-bg: #F7F7F7;
+  --ok-bd: #D8D8D8;
+
+  --warn: #878787;
+  --warn-bg: #FAFAFA;
+  --warn-bd: #E2E2E2;
+
+  --miss: #5D5D5D;
+  --miss-bg: #F5F5F5;
+  --miss-bd: #DCDCDC;
+
+  --r: 14px;
+  color-scheme: light;
+}
+
+[data-theme="editorial"] {
+  --bg: #F1F1F1;
+  --surface: #FDFDFD;
+  --surface-2: #E9E9E9;
+  --ink: #1F1F1F;
+  --muted: #5B5B5B;
+  --line: #D0D0D0;
+  --line-strong: rgba(67, 67, 67, 0.4);
+  --grid-dot: rgba(33, 33, 33, 0.09);
+  --accent: #434343;
+  --accent-hover: #585858;
+  --accent-soft: rgba(67, 67, 67, 0.1);
+  --cyan: #434343;
+  --on-accent: #FFFFFF;
+  --shadow: 0 14px 36px -16px rgba(33, 33, 33, 0.16);
+
+  --ok: #464646;
+  --ok-bg: #EBEBEB;
+  --ok-bd: #C7C7C7;
+
+  --warn: #585858;
+  --warn-bg: #ECECEC;
+  --warn-bd: #C6C6C6;
+
+  --miss: #4D4D4D;
+  --miss-bg: #E9E9E9;
+  --miss-bd: #BCBCBC;
+
+  --r: 14px;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+[id] { scroll-margin-top: 80px; }
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font: 15.5px/1.6 Arial, system-ui, -apple-system, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1, h2, h3, .brand {
+  font-family: Arial, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+  margin: 0;
+}
+
+button, textarea, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+.skip { position: absolute; left: -999px; }
+.skip:focus {
+  left: 12px; top: 12px; background: var(--surface);
+  padding: 8px 14px; z-index: 99; border-radius: 8px; border: 1px solid var(--line);
+}
+
+.wrap { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
+#prog {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0;
+  background: linear-gradient(90deg, var(--accent), var(--cyan));
+  z-index: 70;
+}
+
+/* =========================================================
+   STICKY TOP NAVIGATION & LIVE THEME SWITCHER
+   ========================================================= */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+  transition: transform 0.35s ease, background-color 0.25s ease;
+}
+.nav.hide { transform: translateY(-100%); }
+.nav .wrap {
+  display: flex; align-items: center; gap: 14px; min-height: 64px; flex-wrap: wrap; padding-top: 6px; padding-bottom: 6px;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px;
+  text-decoration: none; color: inherit;
+}
+.logo {
+  width: 32px; height: 32px; border-radius: 9px;
+  background: linear-gradient(135deg, var(--accent), var(--cyan));
+  color: #FFFFFF; display: grid; place-items: center; font-size: 16px; font-weight: 800;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/* Pill Theme Switcher */
+.theme-switcher {
+  display: inline-flex; align-items: center; gap: 3px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 3px;
+}
+.t-btn {
+  border: none; background: transparent; color: var(--muted);
+  font-size: 12.5px; font-weight: 600; padding: 5px 11px;
+  border-radius: 99px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  transition: all 0.18s ease;
+}
+.t-btn:hover { color: var(--ink); }
+.t-btn[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+  border: 1px solid var(--line);
+}
+.swatch { width: 9px; height: 9px; border-radius: 50%; display: inline-block; border: 1px solid rgba(255, 255, 255,0.3); }
+
+.nav .links { display: flex; gap: 4px; margin-left: auto; }
+.nav a.l {
+  color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600;
+  padding: 6px 13px; border-radius: 99px; transition: 0.15s;
+}
+.nav a.l:hover { color: var(--ink); background: var(--surface-2); }
+.nav a.l[aria-current="true"] { background: var(--accent); color: var(--on-accent); }
+
+@media (max-width: 840px) {
+  .nav .links { display: none; }
+  .theme-switcher { margin-left: auto; }
+}
+@media (max-width: 520px) {
+  .t-btn span.t-lbl { display: none; }
+  .t-btn { padding: 6px 9px; }
+}
+
+/* Reveal Animations */
+.js .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(.2,.7,.2,1); }
+.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; } }
+
+/* =========================================================
+   ARCHITECTURAL HERO SECTION
+   ========================================================= */
+.hero { position: relative; overflow: hidden; padding: 46px 0 32px; }
+.glow {
+  position: absolute; border-radius: 50%; filter: blur(85px); pointer-events: none; will-change: transform;
+}
+.g1 { width: 420px; height: 420px; background: var(--accent); opacity: 0.22; right: -80px; top: -110px; }
+.g2 { width: 320px; height: 320px; background: var(--cyan); opacity: 0.14; left: -90px; bottom: -80px; }
+
+.hgrid {
+  position: relative;
+  display: grid; grid-template-columns: minmax(0, 6.2fr) minmax(0, 5.2fr);
+  gap: 32px; align-items: center;
+}
+@media (max-width: 940px) { .hgrid { grid-template-columns: 1fr; } }
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: ui-monospace,monospace; font-size: 12px; font-weight: 600;
+  color: var(--cyan); background: var(--accent-soft);
+  border: 1px solid var(--line-strong);
+  padding: 5px 12px; border-radius: 99px; margin-bottom: 14px;
+}
+.hero h1 { font-size: clamp(32px, 4.6vw, 48px); font-weight: 800; margin: 0 0 14px; }
+.hero p.lead { margin: 0; max-width: 56ch; color: var(--muted); font-size: 17px; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px;
+  font-size: 12.5px; font-weight: 500; color: var(--muted); background: var(--surface);
+}
+
+/* Live Terminal Preview Card */
+.demo {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+.demo-top {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--line);
+}
+.dots { display: flex; gap: 6px; }
+.dots i { width: 9px; height: 9px; border-radius: 50%; display: block; background: var(--line); }
+.dots i:nth-child(1) { background: #999999; }
+.dots i:nth-child(2) { background: #CCCCCC; }
+.dots i:nth-child(3) { background: #FFFFFF; }
+.demo .dl {
+  font-family: ui-monospace,monospace; font-size: 11.5px;
+  letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; color: var(--muted);
+}
+.demo .rule-badge {
+  font-family: ui-monospace,monospace; font-size: 11px;
+  background: var(--accent-soft); color: var(--cyan);
+  border: 1px solid var(--line-strong); padding: 2px 8px; border-radius: 6px; font-weight: 600;
+}
+.typed {
+  font: 16px/1.65 ui-monospace,monospace; min-height: 62px;
+  padding: 12px 14px; background: var(--bg); border-radius: 10px; border: 1px solid var(--line);
+}
+.typed .cur {
+  display: inline-block; width: 2px; height: 1.15em; background: var(--cyan);
+  vertical-align: text-bottom; animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+.pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; min-height: 76px; }
+.pill {
+  font-family: ui-monospace,monospace; font-size: 12px; font-weight: 600;
+  border-radius: 99px; padding: 4px 11px; border: 1px solid transparent;
+  animation: pop 0.4s cubic-bezier(.2,1.4,.4,1) both;
+}
+.pill.c { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.pill.u { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-bd); }
+.pill.m { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+@keyframes pop { from { opacity: 0; transform: scale(0.7); } }
+
+/* =========================================================
+   CARDS, INPUTS & CONTROLS
+   ========================================================= */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+.card h2 { font-size: 21px; font-weight: 700; margin-bottom: 4px; }
+.sub { color: var(--muted); font-size: 14.5px; margin: 0 0 14px; }
+
+textarea {
+  width: 100%; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--bg); padding: 13px 15px; resize: vertical; line-height: 1.6;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  outline: none;
+}
+#req { min-height: 142px; font-size: 15.5px; }
+
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+.btn {
+  border: 1px solid var(--line); background: var(--surface-2); border-radius: 10px;
+  padding: 9px 16px; cursor: pointer; font-weight: 600; font-size: 14px;
+  transition: all 0.16s ease; display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
+}
+.btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+.btn.pri {
+  background: var(--accent); color: var(--on-accent); border-color: var(--accent);
+  box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--accent) 65%, transparent);
+}
+.btn.pri:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn.lg { padding: 12px 22px; font-size: 15.5px; }
+.btn.sm { padding: 6px 12px; font-size: 13px; }
+.sp { flex: 1; }
+.hint { font-size: 13px; color: var(--muted); }
+
+/* Sample Scenario Selector */
+.sample-bar {
+  margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line);
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+}
+.sample-lbl { font-size: 13px; font-weight: 700; color: var(--muted); margin-right: 4px; }
+.sample-btn {
+  border: 1px solid var(--line); background: var(--bg); border-radius: 99px;
+  padding: 5px 13px; font-size: 13px; font-weight: 500; cursor: pointer; transition: 0.15s;
+}
+.sample-btn:hover, .sample-btn.active {
+  background: var(--accent); color: var(--on-accent); border-color: var(--accent);
+}
+
+/* =========================================================
+   RESULTS DASHBOARD & 13-AREA READINESS MAP
+   ========================================================= */
+.sum { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 24px 0 16px; }
+.stat {
+  display: flex; align-items: center; gap: 10px; border-radius: 12px;
+  padding: 10px 16px; font-weight: 700; border: 1px solid transparent; font-size: 14.5px;
+}
+.stat b { font-size: 24px; font-family: Arial, sans-serif; }
+.s-confirmed { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.s-unclear { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-bd); }
+.s-missing { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+
+.verdict {
+  flex: 1; min-width: 260px; font-size: 14.5px; padding: 11px 16px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+}
+
+.meter {
+  flex-basis: 100%; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 12px; padding: 15px 18px;
+}
+.mtop { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 14.5px; margin-bottom: 9px; }
+.mbar { height: 11px; border-radius: 99px; background: var(--bg); overflow: hidden; border: 1px solid var(--line); }
+.mbar i {
+  display: block; height: 100%; width: 0; border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent), var(--cyan));
+  transition: width 1s cubic-bezier(.2,.7,.2,1);
+}
+.mnote { font-size: 13.5px; color: var(--muted); margin: 8px 0 0; }
+
+/* 13-Area Coverage Matrix */
+.matrix-card { margin-bottom: 18px; padding: 18px 20px; }
+.matrix-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+.matrix-head h3 { font: 700 15.5px Arial, sans-serif; }
+.matrix-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 8px; }
+.m-cell {
+  padding: 8px 11px; border-radius: 9px; border: 1px solid var(--line);
+  font-size: 12.5px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  background: var(--bg); cursor: pointer; transition: 0.15s; text-align: left;
+}
+.m-cell:hover { transform: translateY(-1px); border-color: var(--cyan); }
+.m-cell.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); font-weight: 600; }
+.m-cell.warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-bd); font-weight: 600; }
+.m-cell.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+
+/* Split Review Grid */
+.grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 18px; align-items: start; }
+@media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
+.orig { position: sticky; top: 80px; }
+@media (max-width: 920px) { .orig { position: static; } }
+.orig pre {
+  white-space: pre-wrap; word-wrap: break-word;
+  font: 14px/1.85 ui-monospace,monospace; margin: 0; max-height: 64vh; overflow: auto;
+  padding: 14px; background: var(--bg); border-radius: 10px; border: 1px solid var(--line);
+}
+mark { border-radius: 4px; padding: 2px 4px; color: inherit; cursor: pointer; transition: filter 0.15s; }
+mark:hover { filter: brightness(1.08); }
+mark.c { background: var(--ok-bg); box-shadow: inset 0 -2px var(--ok); }
+mark.u { background: var(--warn-bg); box-shadow: inset 0 -2px var(--warn); text-decoration: underline wavy var(--warn) 1px; text-underline-offset: 4px; }
+.flash { animation: fl 1.4s; }
+@keyframes fl { 0%, 60% { outline: 3px solid var(--cyan); } 100% { outline: 3px solid transparent; } }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 12px; }
+
+/* Filter Tabs & Finding Cards */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+.tab {
+  border: 1px solid var(--line); background: var(--surface-2); border-radius: 99px;
+  padding: 5px 14px; cursor: pointer; font-size: 13px; font-weight: 600; transition: 0.15s;
+}
+.tab[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.vague { font-size: 13.5px; margin: 0 0 10px; color: var(--muted); }
+.vague b { color: var(--warn); }
+.grp {
+  font: 700 12px ui-monospace,monospace; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted); margin: 18px 0 8px;
+}
+.fi {
+  border: 1px solid var(--line); border-left-width: 5px; border-radius: 10px;
+  padding: 12px 14px; margin-bottom: 10px; background: var(--surface-2);
+  animation: rise 0.4s ease both; animation-delay: calc(min(var(--i,0),10)*35ms);
+}
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+.fi.s-confirmed { border-left-color: var(--ok); }
+.fi.s-unclear { border-left-color: var(--warn); }
+.fi.s-missing { border-left-color: var(--miss); border-style: dashed; border-left-style: solid; }
+.fi header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.badge { font-size: 11.5px; font-weight: 700; border-radius: 99px; padding: 2px 10px; border: 1px solid transparent; }
+.fi h3 { font: 700 14.5px Arial, sans-serif; margin: 0; }
+.cat { font-family: ui-monospace,monospace; font-size: 11.5px; color: var(--muted); margin-left: auto; }
+blockquote {
+  margin: 8px 0 0; padding: 8px 11px; border-radius: 7px;
+  background: var(--bg); border: 1px solid var(--line);
+  font: 13px/1.55 ui-monospace,monospace; overflow-wrap: anywhere;
+}
+.none { margin: 6px 0 0; font-size: 13.5px; color: var(--muted); font-style: italic; }
+.note { margin: 7px 0 0; font-size: 13.5px; color: var(--muted); }
+.fi.hot { outline: 3px solid var(--cyan); }
+
+/* =========================================================
+   OUTPUT DRAFTS & REPLY LOOP
+   ========================================================= */
+.h3row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 36px 0 4px; }
+.h3actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.outs { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; margin-top: 16px; }
+.out-h { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.out-h h3 { font-size: 17.5px; flex: 1; }
+.out textarea { font: 13px/1.6 ui-monospace,monospace; min-height: 250px; }
+.tog { display: flex; gap: 8px; align-items: center; font-size: 13px; margin: 6px 0 8px; color: var(--muted); cursor: pointer; }
+.big { grid-column: 1/-1; }
+@media (min-width: 1000px) { .big { grid-column: span 2; } .outs { grid-template-columns: 1fr 1fr 1fr; } }
+.warn { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+
+.reply-card {
+  margin-top: 20px; border: 1.5px solid var(--line-strong);
+  background: linear-gradient(180deg, var(--accent-soft), var(--surface));
+}
+
+/* =========================================================
+   EDUCATIONAL & ARCHITECTURE SECTIONS
+   ========================================================= */
+.why, .hw, .arch { margin: 52px 0 12px; }
+.why h2, .hw h2, .arch h2 { font-size: clamp(24px, 3.4vw, 34px); margin-bottom: 6px; }
+.stats3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 16px; }
+.bigstat { font: 800 clamp(38px, 5.5vw, 54px)/1 Arial, sans-serif; color: var(--cyan); }
+.stats3 p { margin: 10px 0 0; font-size: 14.5px; color: var(--muted); }
+.stats3 a { font-size: 13px; color: var(--cyan); font-weight: 600; text-decoration: none; }
+.stats3 a:hover { text-decoration: underline; }
+
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 16px; counter-reset: st; }
+.steps .card { position: relative; padding-top: 56px; }
+.steps .card::before {
+  counter-increment: st; content: counter(st); position: absolute; left: 20px; top: 16px;
+  width: 30px; height: 30px; border-radius: 9px; background: var(--accent); color: var(--on-accent);
+  display: grid; place-items: center; font-family: ui-monospace,monospace; font-weight: 700; font-size: 14px;
+}
+.steps h3 { font: 700 17px Arial, sans-serif; margin-bottom: 5px; }
+.steps p { margin: 0; font-size: 14px; color: var(--muted); }
+
+.how { margin: 24px 0 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+.how .card h3 { font-size: 17px; margin-bottom: 4px; }
+.how p { margin: 0; font-size: 14px; color: var(--muted); }
+
+.cmp-wrap { overflow-x: auto; margin-top: 16px; border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.cmp { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--surface); }
+.cmp th, .cmp td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+.cmp th { background: var(--surface-2); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.cmp tr:last-child td { border-bottom: none; }
+
+footer { padding: 24px 0 48px; font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 40px; }
+#totop {
+  position: fixed; right: 20px; bottom: 20px; width: 46px; height: 46px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-size: 18px; font-weight: 700;
+  opacity: 0; pointer-events: none; transform: translateY(12px); transition: 0.3s; z-index: 45;
+  box-shadow: var(--shadow);
+}
+#totop.show { opacity: 1; pointer-events: auto; transform: none; }
+#toast {
+  position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+  background: var(--accent); color: #FFFFFF; padding: 10px 20px; border-radius: 99px;
+  font-size: 13.5px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 80;
+  box-shadow: 0 10px 25px rgba(0, 0, 0,0.3);
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#req">Skip to the request box</a>
+<div id="prog" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="logo" aria-hidden="true">✓</span>BriefReady</a>
+
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button class="t-btn" data-set-theme="midnight" aria-pressed="true" title="Night monochrome">
+        <span class="swatch" style="background:#111111"></span>
+        <span class="t-lbl">Night</span>
+      </button>
+      <button class="t-btn" data-set-theme="nordic" aria-pressed="false" title="Light monochrome">
+        <span class="swatch" style="background:#FFFFFF;border-color:#777777"></span>
+        <span class="t-lbl">Light</span>
+      </button>
+      <button class="t-btn" data-set-theme="editorial" aria-pressed="false" title="Paper monochrome">
+        <span class="swatch" style="background:#888888"></span>
+        <span class="t-lbl">Paper</span>
+      </button>
+    </div>
+
+    <div class="links">
+      <a class="l" href="#tool">Try it</a>
+      <a class="l" href="#why">Why it matters</a>
+      <a class="l" href="#how">How it works</a>
+      <a class="l" href="#arch">Engine</a>
+    </div>
+  </div>
+</nav>
+
+<header class="top hero" id="top">
+  <span class="glow g1" aria-hidden="true"></span>
+  <span class="glow g2" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="hgrid">
+      <div>
+        <span class="eyebrow">ZERO HALLUCINATION · 100% BROWSER-SIDE</span>
+        <h1>Turn a vague client message into a brief you can trust.</h1>
+        <p class="lead">BriefReady separates what the client actually confirmed from vague buzzwords and missing decisions—quoting their exact words and drafting ranked questions before a single hour is wasted.</p>
+        <div class="cta">
+          <a class="btn pri lg" href="#tool">Launch Live Analyzer</a>
+          <a class="btn lg" href="#how">See 5-Step Workflow</a>
+        </div>
+        <div class="chips">
+          <span class="chip">✓ Quote-anchored proof</span>
+          <span class="chip">✓ Audits 13 scoping areas</span>
+          <span class="chip">✓ 0 bytes sent to any server</span>
+        </div>
+      </div>
+
+      <div class="demo" aria-hidden="true">
+        <div class="demo-top">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <span class="dl">Live Rule Scan</span>
+          <span class="rule-badge">No AI Guessing</span>
+        </div>
+        <div class="typed" id="typed"></div>
+        <div class="pills" id="pills"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<section class="card reveal" id="tool" aria-labelledby="in-h">
+  <h2 id="in-h">1. Paste the Client’s Request</h2>
+  <p class="sub">Drop an email, WhatsApp message, or chat note exactly as it arrived—or click one of the 5 demo scenarios below.</p>
+  <label for="req" class="hint" style="display:block;margin-bottom:6px;font-weight:600">Client message</label>
+  <textarea id="req" placeholder="e.g. Build a modern website quickly."></textarea>
+  <div class="row">
+    <button class="btn pri" id="go">Analyze Request</button>
+    <button class="btn" id="clear">Clear</button>
+    <span class="hint">Shortcut: Ctrl / ⌘ + Enter</span>
+    <span class="sp"></span>
+    <span class="hint" id="count">0 words</span>
+  </div>
+  <div class="sample-bar">
+    <span class="sample-lbl">Demo Scenarios:</span>
+    <button class="sample-btn" data-s="0">1. One-line request</button>
+    <button class="sample-btn" data-s="3">2. Bakery example</button>
+    <button class="sample-btn" data-s="1">3. WhatsApp chat (₹ &amp; Diwali)</button>
+    <button class="sample-btn" data-s="4">4. Page contradiction test</button>
+    <button class="sample-btn" data-s="2">5. Complete brief</button>
+  </div>
+</section>
+
+<div id="results" hidden>
+  <div class="sum" id="sum" aria-live="polite"></div>
+
+  <section class="card matrix-card" aria-labelledby="mat-h">
+    <div class="matrix-head">
+      <h3 id="mat-h">Interactive 13-Area Readiness Map</h3>
+      <span class="hint">Click any area tile to inspect its extracted status</span>
+    </div>
+    <div class="matrix-grid" id="matrix"></div>
+  </section>
+
+  <div class="grid">
+    <section class="card orig" aria-labelledby="o-h">
+      <h2 id="o-h">Original Wording</h2>
+      <p class="sub">Click any highlighted phrase to jump directly to its review item.</p>
+      <pre id="orig"></pre>
+      <div class="legend">
+        <span><mark class="c">Confirmed</mark> explicit fact</span>
+        <span><mark class="u">Unclear</mark> vague or conflicting</span>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="r-h">
+      <h2 id="r-h">2. Review: Confirmed, Unclear, Missing</h2>
+      <p class="sub">Confirmed and Unclear items quote the client verbatim. Missing items are decisions the request never mentions.</p>
+      <div class="tabs" id="tabs" role="group" aria-label="Filter review items"></div>
+      <p class="vague" id="vague"></p>
+      <div id="list"></div>
+    </section>
+  </div>
+
+  <div class="h3row">
+    <div>
+      <h2>3. Edit &amp; Export Deliverables</h2>
+      <p class="sub" style="margin:4px 0 0">Drafts built strictly from confirmed facts. Unresolved items say “To be confirmed”.</p>
+    </div>
+    <div class="h3actions">
+      <button class="btn sm" id="copyall">Copy All Three</button>
+      <button class="btn sm pri" id="dltxt">Download Brief (.txt)</button>
+    </div>
+  </div>
+
+  <div class="outs">
+    <section class="card out big reveal">
+      <div class="out-h"><h3>Project Brief</h3><button class="btn sm" data-copy="brief">Copy</button></div>
+      <textarea id="brief" aria-label="Project brief, editable"></textarea>
+    </section>
+    <section class="card out reveal" data-d="100">
+      <div class="out-h"><h3>Deliverables Checklist</h3><button class="btn sm" data-copy="check">Copy</button></div>
+      <textarea id="check" aria-label="Deliverables checklist, editable"></textarea>
+    </section>
+    <section class="card out reveal" data-d="200">
+      <div class="out-h"><h3>Questions for the Client</h3><button class="btn sm" data-copy="qs">Copy</button></div>
+      <label class="tog"><input type="checkbox" id="allq"> Include lower-priority questions <span id="moreq"></span></label>
+      <textarea id="qs" aria-label="Questions for the client, editable"></textarea>
+      <p class="warn">Toggling regenerates this question box.</p>
+    </section>
+  </div>
+
+  <section class="card reply-card reveal" aria-labelledby="rp-h">
+    <h2 id="rp-h">4. Client Replied? Close the Loop</h2>
+    <p class="sub">Paste their answer below. BriefReady appends it to the audit record and re-evaluates all 13 areas so answered questions turn <b>✓ Confirmed</b>.</p>
+    <label for="reply" class="hint" style="display:block;margin-bottom:6px;font-weight:600">Client’s reply</label>
+    <textarea id="reply" rows="3" placeholder="e.g. 5 pages: Home, Menu, About, Gallery, Contact. Deadline 20 December. Budget ₹35,000. I will send all photos and text."></textarea>
+    <div class="row">
+      <button class="btn pri" id="addreply">Add Reply &amp; Review Again</button>
+      <button class="btn sm" id="fillreply" type="button">Fill Sample Reply</button>
+    </div>
+  </section>
+  <p class="warn" style="margin-top:12px">Draft only. A person stays in charge and reviews the brief before sending it to the client.</p>
+</div>
+
+<section class="why" id="why">
+  <div class="reveal"><h2>Why Vague Requests Are Expensive</h2><p class="sub">When teams guess unstated requirements, rework and scope disputes happen at delivery.</p></div>
+  <div class="stats3">
+    <div class="card reveal"><div class="bigstat"><span data-count="47">0</span>%</div><p>of unsuccessful projects miss their goals due to inaccurate requirements management, according to PMI’s Pulse of the Profession study.</p><a href="https://www.pmi.org/learning/thought-leadership/pulse/core-competency-project-program-success" target="_blank" rel="noopener">Source: Project Management Institute →</a></div>
+    <div class="card reveal" data-d="100"><div class="bigstat"><span data-count="13">0</span></div><p>decision areas audited on every request: pages, features, deadline, budget, content owner, definition of done, and more.</p></div>
+    <div class="card reveal" data-d="200"><div class="bigstat"><span data-count="0">0</span> B</div><p>sent to external servers. All rule scanning, quote extraction, and brief drafting happen locally in your browser.</p></div>
+  </div>
+</section>
+
+<section class="hw" id="how">
+  <div class="reveal"><h2>How It Works: 5 Simple Steps</h2><p class="sub">From messy chat message to a verified, quote-backed project brief.</p></div>
+  <div class="steps">
+    <div class="card reveal"><h3>Paste</h3><p>Drop the client’s raw email or chat message into one box.</p></div>
+    <div class="card reveal" data-d="80"><h3>Review</h3><p>See what is Confirmed, Unclear, and Missing across 13 areas.</p></div>
+    <div class="card reveal" data-d="160"><h3>Clarify</h3><p>Copy the short, priority-ranked questions to send back.</p></div>
+    <div class="card reveal" data-d="240"><h3>Edit</h3><p>Refine the draft brief or paste the client’s reply to update statuses.</p></div>
+    <div class="card reveal" data-d="320"><h3>Copy</h3><p>One-click copy or download the verified brief, checklist, and questions.</p></div>
+  </div>
+</section>
+
+<section class="how reveal" aria-label="Three-label classification system">
+  <div class="card"><h3><span class="badge s-confirmed">✓ Confirmed</span></h3><p style="margin-top:8px">Explicit and specific: a number, a name, a date, or a stated duty. Always backed by the client’s exact words.</p></div>
+  <div class="card"><h3><span class="badge s-unclear">? Unclear</span></h3><p style="margin-top:8px">Mentioned, but open to multiple interpretations (“modern”, “ASAP”, “simple”, “etc.”) or internally contradictory.</p></div>
+  <div class="card"><h3><span class="badge s-missing">○ Missing</span></h3><p style="margin-top:8px">A vital project decision never mentioned at all. Printed as “To be confirmed”—never invented.</p></div>
+</section>
+
+<section class="arch reveal" id="arch">
+  <h2>Why Teams Trust BriefReady</h2>
+  <p class="sub">Deterministic rule precision compared against generic AI text generation.</p>
+  <div class="cmp-wrap">
+    <table class="cmp">
+      <thead>
+        <tr>
+          <th>Parameter</th>
+          <th>Generic AI Chatbot</th>
+          <th>BriefReady Deterministic Engine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Missing Details</strong></td>
+          <td>Often invents plausible assumptions (e.g., guesses 5 pages or 3 weeks).</td>
+          <td><strong>Zero invented facts.</strong> Explicitly marks gaps as “To be confirmed”.</td>
+        </tr>
+        <tr>
+          <td><strong>Source Traceability</strong></td>
+          <td>Paraphrases freely without linking claims to original text.</td>
+          <td><strong>100% quote-anchored.</strong> Every item maps to exact character offsets.</td>
+        </tr>
+        <tr>
+          <td><strong>Contradiction Checks</strong></td>
+          <td>Frequently misses numeric mismatches inside the same message.</td>
+          <td><strong>Cross-validates counts vs. lists</strong> (flags if page count ≠ listed pages).</td>
+        </tr>
+        <tr>
+          <td><strong>Client Questions</strong></td>
+          <td>Generates long, repetitive lists of 15–20 generic questions.</td>
+          <td><strong>Deduplicates by semantic family</strong> and ranks top 8 quote blockers.</td>
+        </tr>
+        <tr>
+          <td><strong>Data Privacy</strong></td>
+          <td>Uploads confidential client requests to third-party cloud servers.</td>
+          <td><strong>Private by design.</strong> Runs 100% offline in the browser with zero storage.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">BriefReady Prototype · Deterministic Requirements Clarification Engine · Runs 100% locally in your browser with zero external data transmission.</div></footer>
+<button id="totop" aria-label="Back to top">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/*ENGINE_START*/
+const NUMW='\\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|single';
+const W2N={one:1,single:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,fifteen:15,twenty:20};
+const toN=s=>/^\d+$/.test(s)?+s:(W2N[s.toLowerCase()]||NaN);
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const MONTHS='jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?';
+const DAYS='monday|tuesday|wednesday|thursday|friday|saturday|sunday';
+const COLORS='red|blue|green|yellow|orange|purple|pink|black|white|grey|gray|teal|navy|gold|brown|beige|maroon';
+const LANGS='english|hindi|marathi|tamil|telugu|bengali|gujarati|kannada|urdu|spanish|french|german|arabic|chinese|japanese|portuguese|russian|italian';
+const CONTENT_W=/\b(logo|content|text|copy|copywriting|images?|photos?|pictures?|videos?|brand(?:ing)?|guidelines|menu|product (?:details|descriptions|photos))\b/i;
+const AREAS=[
+  ['type','Deliverable'],
+  ['pages','Pages'],
+  ['features','Features'],
+  ['purpose','Purpose'],
+  ['content','Content'],
+  ['design','Design'],
+  ['tech','Tech & Hosting'],
+  ['timeline','Timeline'],
+  ['budget','Budget'],
+  ['responsibility','Responsibilities'],
+  ['revisions','Revisions'],
+  ['done','Done'],
+  ['approval','Approval'],
+  ['aftercare','Aftercare'],
+  ['other','Other requirements']
+];
+const AIDX=Object.fromEntries(AREAS.map((a,i)=>[a[0],i]));
+
+const TYPES=[
+ ['online store',/\b(?:online (?:store|shop)|e-?commerce(?: (?:site|store|website|platform))?|web ?shop)\b/i],
+ ['mobile app',/\b(?:mobile|android|ios|iphone) app(?:lication)?\b/i],
+ ['web app',/\bweb ?app(?:lication)?\b/i],
+ ['landing page',/\blanding ?page\b/i],
+ ['portfolio site',/\bportfolio (?:site|website)\b/i],
+ ['website',/\bweb ?sites?\b/i],
+ ['logo',/\b(?:design|create|make|need|want)\s+(?:an?\s+|the\s+|me\s+)?(?:new\s+)?logo\b/i],
+ ['brand identity',/\b(?:brand identity|branding)\b/i],
+ ['chatbot',/\bchat ?bot\b/i],
+ ['API',/\b(?:rest(?:ful)? )?api\b/i],
+ ['plugin',/\bplug-?in\b/i],
+ ['browser extension',/\b(?:browser|chrome) extension\b/i],
+ ['UI design',/\bui\/?ux\b|\bui design\b/i],
+ ['mockups / wireframes',/\b(?:mock-?ups?|wireframes?)\b/i],
+ ['poster / flyer / brochure',/\b(?:poster|flyer|brochure)s?\b/i],
+ ['video',/\bvideo\b(?! (?:call|chat))/i],
+ ['presentation',/\b(?:presentation|pitch deck|slide deck)\b/i],
+ ['app',/\bapp\b/i]
+];
+const NON_SCREEN=['logo','brand identity','chatbot','API','plugin','browser extension','poster / flyer / brochure','video','presentation','landing page','mockups / wireframes'];
+
+const FEATURES=[
+ ['User login / accounts',/\b(?:log ?in|sign ?(?:in|up)|user accounts?|registration|authentication)\b/i,'login'],
+ ['Online payments',/\b(?:payments?|checkout|pay online|stripe|paypal|razorpay|upi|pay with \w+)\b/i,'pay'],
+ ['Online store / ordering',/\b(?:shopping cart|product (?:catalog(?:ue)?|listings?)|(?:order|buy|purchase|sell)\w*\b[^.;\n]{0,30}\bonline)\b/i,'store'],
+ ['Booking / appointments',/\b(?:bookings?|book (?:a|an|online|appointments?)|appointments?|reservations?)\b/i,'book'],
+ ['Contact form',/\b(?:contact|enquiry|inquiry) form\b/i,''],
+ ['Blog',/\bblog\b/i,''],
+ ['Search',/\bsearch (?:bar|function(?:ality)?|feature)\b|\bsearchable\b/i,''],
+ ['Admin panel / CMS',/\b(?:admin(?:istrator)? (?:panel|dashboard|area|login)|cms|content management)\b/i,'admin'],
+ ['Newsletter sign-up',/\b(?:newsletter|mailing list)\b/i,''],
+ ['Live chat / chatbot',/\b(?:live chat|chat widget)\b/i,''],
+ ['Multi-language',/\b(?:multi-?lingual|multiple languages|bilingual)\b/i,'lang'],
+ ['Mobile-friendly / responsive',/\b(?:mobile[- ]friendly|responsive)\b/i,''],
+ ['Gallery',/\bgallery\b/i,''],
+ ['Analytics',/\b(?:analytics)\b/i,''],
+ ['SEO',/\b(?:seo|search engine optimi[sz]ation)\b/i,''],
+ ['Social media links',/\bsocial media (?:links?|integration|feeds?)\b|\binstagram feed\b/i,''],
+ ['Dashboard / reports',/\b(?:dashboard|reports|charts)\b/i,'dash'],
+ ['Notifications',/\b(?:notifications?|email alerts?|reminders?)\b/i,''],
+ ['Dark mode',/\bdark mode\b/i,''],
+ ['File upload',/\buploads?\b|\bupload (?:files?|photos?|documents?)\b/i,''],
+ ['Map / location',/\b(?:google maps?|store locator|map)\b/i,''],
+ ['Reviews / testimonials',/\b(?:reviews|testimonials)\b/i,'']
+];
+const FOLLOW={
+ login:['Login methods and user roles','For logins: which sign-in methods (email and password, Google, phone OTP) and which user roles are needed?'],
+ pay:['Payment provider and currency','For payments: which provider (e.g. Stripe, Razorpay, PayPal, UPI) and which currencies?'],
+ store:['Products, prices and delivery rules','For ordering: roughly how many products, who adds them, and how are delivery and tax handled?'],
+ book:['Booking rules','For bookings: what can be booked, who manages availability, and should confirmations or reminders be sent?'],
+ lang:['Languages and who translates','Which languages are needed, and who provides the translations?'],
+ admin:['Who edits content, and what','Who will update the content after launch, and what must they be able to change (text, images, products)?'],
+ dash:['Dashboard data and viewers','For the dashboard or reports: which numbers or charts, from what data source, and who is allowed to see them?']
+};
+const STACK_CI=/\b(wordpress|woocommerce|shopify|wix|squarespace|webflow|vue(?:\.js)?|angular|svelte|next\.?js|nuxt|django|laravel|php|python|javascript|typescript|flutter|kotlin|firebase|supabase|mongodb|mysql|postgres(?:ql)?|aws|azure|vercel|netlify|tailwind|bootstrap|html5?|android|ios|iphone|no[- ]code)\b/i;
+const STACK_CS=/\b(React(?: Native)?|Swift|Node(?:\.js)?|Java|Rust|Ruby|Rails|\.NET)\b/;
+
+const FAMS={
+ style:{area:'design',prio:2,why:'Taste words mean different things to different people.',
+  re:/\b(modern|sleek|clean|minimal(?:ist(?:ic)?)?|stylish|elegant|beautiful|attractive|nice(?:-looking)?|good[- ]looking|cool|fresh|professional(?:-looking)?|premium|high[- ]quality|classy|catchy|eye[- ]catching|engaging|creative|unique|fancy|trendy|polished|look(?:s)? (?:and|&) feel|wow)\b/i,
+  q:t=>`You described the look as ${t}. Could you share 2–3 sites or apps whose style you like (and one you dislike), plus any brand colours or logo?`},
+ ease:{area:'features',prio:2,why:'“Simple” can mean few features or an easy experience. The amount of work differs a lot.',
+  re:/\b(simple|easy|user[- ]friendly|intuitive|seamless|smooth|straightforward|basic|lightweight|hassle[- ]free)\b/i,
+  q:t=>`You wrote ${t}. Which 3–5 things must work, and what is deliberately left out?`},
+ time:{area:'timeline',prio:1,why:'There is no calendar date, so each side will assume a different deadline.',
+  re:/\b(asap|as soon as possible|right away|immediately|urgent(?:ly)?|quick(?:ly)?|fast|soon|shortly|rush|at the earliest|in no time|short(?:est)? (?:time|turnaround)|this week|next week|tomorrow|tonight|end of (?:the )?(?:week|month|quarter|year))\b/i,
+  q:t=>`You wrote ${t}. What calendar date do you need this by, is it a hard deadline, and what is the minimum that must be ready by then?`},
+ scope:{area:'features',prio:1,why:'Open-ended wording leaves the scope undefined.',
+  re:/\b(etc\.?|and so on|and more|and stuff|stuff|things|something|anything|whatever|as needed|if needed|if possible|maybe|perhaps|probably|nice to have|you know|obviously|of course|standard|usual|typical|normal|regular|everything|all of it|whole thing|end[- ]to[- ]end|full[- ]service)\b/i,
+  q:t=>`${cap(t)} leaves the scope open. Which exact items are included, and which are not?`},
+ quality:{area:'done',prio:2,why:'Quality words cannot be checked until they are turned into a test.',
+  re:/\b(scalable|robust|secure|reliable|optimi[sz]ed|high[- ]performance|best|perfect|world[- ]class|state[- ]of[- ]the[- ]art|top[- ]notch|flexible|powerful|smart|good|great|better|accessible|ai[- ](?:powered|based|driven))\b/i,
+  q:t=>`${cap(t)} needs a way to check it. What would you test to say it is achieved (e.g. loads in under 3 seconds, works on Chrome and Safari, meets WCAG AA)?`},
+ budget:{area:'budget',prio:1,why:'No number is given.',
+  re:/\b(cheap(?:ly)?|low[- ]cost|affordable|budget[- ]friendly|reasonable (?:price|rate|budget)|not (?:too )?expensive|within (?:my )?budget|small budget|tight budget|flexible budget|negotiable)\b/i,
+  q:t=>`You described the budget as ${t}. What number or range should I plan for, and what must it cover?`}
+};
+
+function* matches(re,T){const g=new RegExp(re.source,re.flags.replace('g','')+'g');let m;while((m=g.exec(T))){yield m;if(m[0].length===0)g.lastIndex++;}}
+function bound(T,i){const c=T[i];if(c==='.'&&/\b(?:Dr|Mr|Mrs|Ms|Prof)$/.test(T.slice(Math.max(0,i-4),i)))return false;if(c==='\n')return true;if(c==='.'||c==='!'||c==='?')return i+1>=T.length||/\s/.test(T[i+1]);return false}
+function quoteAround(T,s,e){
+  let a=s;while(a>0&&!bound(T,a-1))a--;
+  let b=e;while(b<T.length&&!bound(T,b))b++;if(b<T.length&&T[b]!=='\n')b++;
+  let pre=false,post=false;
+  if(b-a>170){let a2=Math.max(a,s-70),b2=Math.min(b,e+70);
+    while(a2<s&&a2>a&&!/\s/.test(T[a2-1]))a2++;while(b2>e&&b2<b&&!/\s/.test(T[b2]))b2--;
+    pre=a2>a;post=b2<b;a=a2;b=b2}
+  return {text:T.slice(a,b).trim(),pre,post};
+}
+const ov=(a,b)=>a[0]<b[1]&&b[0]<a[1];
+const trimEnd=(T,s,e)=>{while(e>s&&/[\s,.;:!?]/.test(T[e-1]))e--;return e};
+
+function analyze(T){
+  let n=0;const L=[];const seen=new Set();
+  const add=o=>{
+    const key=o.area+'|'+o.status+'|'+(o.hl?o.hl[0]+'-'+o.hl[1]:o.title);
+    if(seen.has(key))return null;
+    if(o.noOverlap&&o.hl&&L.some(f=>f.hl&&ov(f.hl,o.hl)))return null;
+    seen.add(key);
+    const f=Object.assign({id:'f'+(++n),status:'confirmed',prio:2,hl:null,quote:'',note:'',question:'',qkey:'',fam:''},o);
+    if(f.hl){f.hlText=T.slice(f.hl[0],f.hl[1]);const q=quoteAround(T,f.hl[0],f.hl[1]);f.quote=q.text;f.qpre=q.pre;f.qpost=q.post}
+    L.push(f);return f;
+  };
+  const R=(re,fn)=>{for(const m of matches(re,T))fn(m,m.index,m.index+m[0].length)};
+  const has=a=>L.some(f=>f.area===a&&f.status==='confirmed');
+
+  /* deliverable type */
+  const tfound=[];
+  for(const [name,re] of TYPES)R(re,(m,s,e)=>{
+    if(tfound.some(t=>ov([s,e],t.r)))return;tfound.push({name,r:[s,e]});
+    add({area:'type',cat:'Deliverable',title:cap(name),hl:[s,e],prio:1,note:name==='app'?'The platform (iOS, Android or web) is not stated.':''});
+  });
+  if(tfound.some(t=>t.name==='app')&&!/\b(?:ios|android|iphone|web)\b/i.test(T))
+    add({area:'tech',cat:'Decision',status:'missing',title:'Target platform (iOS, Android, web)',prio:1,question:'Which platform(s) must the app run on: iOS, Android, web?',qkey:'slot:tech',note:'“App” does not say which platform.'});
+  if(!tfound.length)R(/\b(?:an?|the|my|our)\s+(?:\w+\s+){0,2}?(?:tool|system|platform|software|solution|portal|thing|project|product)\b/i,(m,s,e)=>
+    add({area:'type',cat:'Wording',status:'unclear',title:'Kind of deliverable is vague',hl:[s,e],prio:1,note:'A general noun does not say what is to be built.',question:`You asked for “${m[0]}”. What exactly should I build: a website, an app, a design, or something else?`,qkey:'slot:type'}));
+
+  /* pages and screens */
+  let pageCount=null;
+  R(new RegExp('\\b('+NUMW+')[- ](?:(?:static|main|separate|unique|different|extra|simple)\\s+)?(pages?|screens?|sections?|views?)\\b','i'),(m,s,e)=>{
+    const c=toN(m[1]);if(pageCount===null&&!isNaN(c))pageCount=c;
+    add({area:'pages',cat:'Deliverable',title:`${m[1]} ${/s$/i.test(m[2])?m[2]:m[2]+(c===1?'':'s')}`.toLowerCase(),hl:[s,e],prio:1});
+  });
+  const PN='home|about(?: us)?|contact(?: us)?|services?|pricing|faq|gallery|team|careers|shop|products?|blog|portfolio|login|checkout|menu|booking|testimonials';
+  R(new RegExp('\\b('+PN+')\\s+(?:page|screen)\\b','i'),(m,s,e)=>{
+    if(tfound.some(t=>ov([s,e],t.r)))return;
+    add({area:'pages',cat:'Deliverable',title:`${cap(m[1].toLowerCase())} page`,hl:[s,e],prio:2});
+  });
+  let listItems=null;
+  const doList=(raw,s0,e0,leadExample)=>{
+    const items=raw.split(/\s*(?:,|&|\band\b|\/)\s*/i).map(x=>x.trim().replace(/^(?:a|an|the)\s+/i,'')).filter(x=>x&&x.length<40&&!/^(?:etc|more|others?)\.?$/i.test(x));
+    if(items.length<2)return;
+    const e1=trimEnd(T,s0,e0);const hl=[s0,e1];
+    const example=leadExample||/\b(?:etc|and so on|and more|or similar|for example|e\.g)\b/i.test(raw);
+    const names=items.map(cap).join(', ');
+    if(example)add({area:'pages',cat:'Deliverable',status:'unclear',title:`Only examples of pages given: ${names}`,hl,prio:1,note:'Introduced as examples (“like”, “such as”, “etc”), so the full list is unknown.',question:`You gave examples (${names}). What is the full list of pages or screens?`,qkey:'slot:pages'});
+    else{listItems=items;add({area:'pages',cat:'Deliverable',title:`Pages listed: ${names}`,hl,prio:1})}
+  };
+  R(/\b(?:pages?|screens?|sections?)\s*(?:are|include[s]?|like|such as|e\.g\.|for example|:|-|–|with)\s*:?\s*([^.\n;]{3,140})/i,(m,s,e)=>{
+    doList(m[1],e-m[1].length,e,/like|such as|e\.g|for example/i.test(m[0].slice(0,m[0].length-m[1].length)));
+  });
+  R(/\b(?:pages?|web ?sites?|sites?|app|screens?)\b[^.\n(]{0,45}\(([^)]{3,120})\)/i,(m,s,e)=>{
+    const raw=m[1];const s0=s+m[0].indexOf('('+raw)+1;doList(raw,s0,s0+raw.length,false);
+  });
+  if(pageCount!==null&&listItems&&pageCount>1&&listItems.length!==pageCount){
+    const lf=L.find(f=>f.title.startsWith('Pages listed'));
+    add({area:'pages',cat:'Conflict',status:'unclear',title:`Page count (${pageCount}) does not match the ${listItems.length} pages listed`,hl:lf.hl.slice(),prio:1,note:'The numbers disagree. One of them is wrong or pages are missing from the list.',question:`You mention ${pageCount} pages but list ${listItems.length} (${listItems.map(cap).join(', ')}). Which pages are missing, or is the count different?`,qkey:'slot:pages'});
+  }
+
+  /* features */
+  const fdone=new Set();
+  for(const [name,re,fk] of FEATURES)R(re,(m,s,e)=>{
+    if(fdone.has(name))return;fdone.add(name);
+    add({area:'features',cat:'Feature',title:name,hl:[s,e],prio:1});
+    if(fk&&FOLLOW[fk])add({area:'features',cat:'Decision',status:'missing',title:FOLLOW[fk][0],prio:2,question:FOLLOW[fk][1],qkey:'follow:'+(fk==='pay'?'pay':fk),note:`“${name}” is named, but its details are not decided.`});
+  });
+  R(/\b(?:users?|customers?|visitors?|clients?|people|admins?|staff|members?|patients?|students?|owners?)\s+(?:should be able to|can|must be able to|will be able to|needs? to be able to)\s+[^.;\n]{3,90}/i,(m,s,e)=>{
+    e=trimEnd(T,s,e);add({area:'features',cat:'Feature',title:T.slice(s,e),hl:[s,e],prio:1,note:'A user action stated by the client.'});
+  });
+  R(/\b(?:let|allow|enable)\s+(?:customers?|users?|visitors?|clients?|people|students?|patients?|members?)\s+(?:to\s+)?[^.;\n]{3,70}/i,(m,s,e)=>{
+    e=trimEnd(T,s,e);add({area:'features',cat:'Feature',title:T.slice(s,e),hl:[s,e],prio:1,noOverlap:true,note:'An action the client wants users to be able to do.'})});
+  R(/\b(?:show|display|showcase|list)\s+(?:all\s+)?(?:our|my|the|your)\s+\w+(?:\s+(?!and\b|or\b|to\b|let\b|so\b|but\b|with\b|for\b|on\b|in\b)\w+){0,2}/i,(m,s,e)=>{
+    e=trimEnd(T,s,e);add({area:'features',cat:'Feature',title:T.slice(s,e),hl:[s,e],prio:1,noOverlap:true,note:'Content the site must display. Which details and who supplies them is still open.'})});
+
+  /* dates */
+  const dr=[];
+  const dpat=[
+   [/\b\d{4}-\d{2}-\d{2}\b/i,''],
+   [/\b\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}\b/,'Check the day/month order.'],
+   [new RegExp('\\b\\d{1,2}(?:st|nd|rd|th)?\\s+(?:of\\s+)?(?:'+MONTHS+')\\b\\.?(?:,?\\s+\\d{4})?','i'),''],
+   [new RegExp('\\b(?:'+MONTHS+')\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?\\b(?:,?\\s+\\d{4})?','i'),''],
+   [new RegExp('\\b(?:by|before|on|until|till|due(?: on)?)\\s+(?:next\\s+|this\\s+|coming\\s+)?(?:'+DAYS+')\\b','i'),'Confirm the exact calendar date.'],
+   [new RegExp('\\b(?:in|within|over|inside)\\s+(?:the next\\s+)?(?:'+NUMW+'|an?)\\s+(?:business\\s+|working\\s+)?(?:days?|weeks?|months?|hours?)\\b','i'),'Counted from when? Agree a start date.'],
+   [new RegExp('\\b(?:'+NUMW+')[- ](?:day|week|month)s?\\s+(?:deadline|timeline|turnaround|delivery)\\b','i'),'Counted from when? Agree a start date.']
+  ];
+  for(const [re,note] of dpat)R(re,(m,s,e)=>{
+    e=trimEnd(T,s,e);if(dr.some(r=>ov([s,e],r)))return;dr.push([s,e]);
+    const dl=/\b(by|before|until|till|due|deadline|within|launch|go live|ready|deliver)\b/i.test(T.slice(Math.max(0,s-30),e));
+    add({area:'timeline',cat:'Date',title:(dl?'Deadline: ':'Date: ')+T.slice(s,e),hl:[s,e],prio:1,note});
+  });
+  R(/\b(?:before|by|after|until|till|around|for)\s+(?:the\s+)?(diwali|christmas|eid|holi|new year|thanksgiving|black friday|easter|ramadan|summer|winter|spring|autumn|monsoon|holidays|festival season|school year|semester|exam season)\b/i,(m,s,e)=>
+    add({area:'timeline',cat:'Wording',status:'unclear',title:`Event-based deadline: “${m[0]}”`,hl:[s,e],prio:1,note:'An event is not a date. Its exact day depends on the year and place.',question:`You wrote “${m[0]}”. Which calendar date should I treat as the deadline?`,qkey:'slot:timeline'}));
+
+  /* budget */
+  R(/(?:[$€£₹]\s?\d[\d,]*(?:\.\d+)?\s?(?:k|m|lakhs?|lacs?|crores?|million)?|\b(?:rs\.?|inr|usd|eur|gbp)\s?\d[\d,]*(?:\.\d+)?\s?(?:k|lakhs?|lacs?)?|\b\d[\d,]*(?:\.\d+)?\s?(?:k|lakhs?|lacs?|usd|inr|eur|gbp|dollars|rupees|euros|bucks)\b)/i,(m,s,e)=>{
+    e=trimEnd(T,s,e);const ctx=T.slice(Math.max(0,s-50),Math.min(T.length,e+50));
+    const cue=/\b(budget|price|pay|cost|fee|charge|rate|worth|spend|afford|quote|under|around|up to|max|maximum|total)\b/i.test(ctx);
+    const strong=/[$€£₹]|\b(?:rs|inr|usd|eur|gbp|dollars|rupees|euros)\b/i.test(m[0]);
+    if(!cue&&!strong)return;
+    add({area:'budget',cat:'Constraint',title:cue?'Budget / price: '+T.slice(s,e):'Amount mentioned: '+T.slice(s,e),hl:[s,e],prio:1,note:'Confirm what the amount covers (total or per month, hosting included, tax).'});
+  });
+
+  /* technology and languages */
+  const sdone=new Set();
+  for(const re of [STACK_CI,STACK_CS])R(re,(m,s,e)=>{const k=m[1].toLowerCase();if(sdone.has(k))return;sdone.add(k);add({area:'tech',cat:'Constraint',title:'Technology: '+m[1],hl:[s,e],prio:2})});
+  R(new RegExp('\\bin\\s+(?:'+LANGS+')(?:\\s*(?:,|and|&|/)\\s*(?:'+LANGS+'))*\\b','i'),(m,s,e)=>add({area:'features',cat:'Constraint',title:'Language(s): '+m[0].replace(/^in\s+/i,''),hl:[s,e],prio:2}));
+
+  /* responsibilities */
+  const RS=[
+   [/\b(?:i|we)(?:'ll|'ve| will| shall| can| am going to| are going to)?\s+(?:provide|send|supply|share|give|write|prepare|handle|manage|arrange|take care of|host|pay|review|approve|upload|deliver)\b[^.;\n]{0,60}/i,'Client'],
+   [/\b(?:i|we)(?:'ve| have| already have| own)\s+(?:an?\s+|the\s+|our\s+|my\s+)?(?:existing\s+)?(?:logo|content|text|copy|images?|photos?|pictures?|brand|domain|hosting|designs?|mockups?|figma)\b[^.;\n]{0,40}/i,'Client'],
+   [/\b(?:logo|content|text|copy|images?|photos?|pictures?|domain|hosting|brand assets)\b[^.;\n]{0,25}\b(?:will be |is |are |to be )?(?:provided|supplied|sent|written|handled|arranged|paid)\s+by\s+(me|us|you|the client|the developer)\b/i,'by'],
+   [/\byou(?:(?:'ll| will| should| need to| must| can| are to)\s+(?:handle|provide|host|write|design|build|create|set up|take care of|manage|deploy|test|maintain|fix|do)|\s+(?:handle|host|manage|take care of|maintain|deploy))\b[^.;\n]{0,60}/i,'Builder']
+  ];
+  const rr=[];
+  for(const [re,side] of RS)R(re,(m,s,e)=>{
+    e=trimEnd(T,s,e);if(rr.some(r=>ov([s,e],r)))return;rr.push([s,e]);
+    let who=side;if(side==='by')who=/^(?:you|the developer)$/i.test(m[1])?'Builder':'Client';
+    const txt=T.slice(s,e);
+    add({area:CONTENT_W.test(txt)?'content':'responsibility',cat:'Responsibility',title:`${who}: ${txt}`,hl:[s,e],prio:2,side:who});
+  });
+  R(/\b(?:hosting|hosted|domain(?: name)?|ssl|server)\b/i,(m,s,e)=>{if(rr.some(r=>ov([s,e],r)))return;
+    add({area:'tech',cat:'Wording',status:'unclear',title:'Hosting or domain mentioned but not assigned',hl:[s,e],prio:2,noOverlap:true,note:'Who buys, owns and renews it is not stated.',question:`You mention “${m[0]}”. Who arranges and pays for hosting and the domain name, and who owns them?`,qkey:'hosting'})});
+
+  /* design */
+  R(/https?:\/\/\S+|\bwww\.\S+/i,(m,s,e)=>{e=trimEnd(T,s,e);add({area:'design',cat:'Reference',title:'Reference link given',hl:[s,e],prio:2,note:'Say which part of the linked page matters.'})});
+  R(/#[0-9a-f]{3,8}\b/i,(m,s,e)=>add({area:'design',cat:'Constraint',title:'Brand colour code: '+m[0],hl:[s,e],prio:2}));
+  R(/\b(?:brand (?:colou?rs?|guidelines?|kit|book)|style guide|colou?r palette|design system)\b/i,(m,s,e)=>add({area:'design',cat:'Constraint',title:'Brand guidance mentioned: '+m[0],hl:[s,e],prio:2}));
+  R(/\bfigma\b/i,(m,s,e)=>add({area:'design',cat:'Constraint',title:'Design files in Figma',hl:[s,e],prio:2}));
+  R(new RegExp('\\b(?:'+COLORS+')(?:\\s*(?:and|&|,)\\s*(?:'+COLORS+'))?\\s+(?:theme|colou?rs?|tones?|palette|scheme)\\b|\\b(?:colou?rs?|theme|palette|scheme)\\s*(?:is|are|:|should be|in)?\\s*(?:'+COLORS+')\\b','i'),(m,s,e)=>add({area:'design',cat:'Constraint',title:'Colour preference: '+m[0],hl:[s,e],prio:2,note:'Exact shades or brand codes still to be agreed.'}));
+  R(/\b(?:like|similar to|inspired by|in the style of|same as|looks? like|as good as)\s+(?:the\s+)?([A-Z][\w.&-]*(?:\s+[A-Z][\w.&-]*)?)/,(m,s,e)=>{e=trimEnd(T,s,e);const nm=m[1].replace(/[.,;:]+$/,'');
+    add({area:'design',cat:'Reference',status:'unclear',title:`Reference named: ${nm}`,hl:[s,e],prio:2,noOverlap:true,note:'A name alone does not say which parts to copy.',question:`You said “${T.slice(s,e)}”. Which parts of ${nm} should it resemble (layout, colours, features), and which should it not?`,qkey:'ref'})});
+
+  /* purpose, audience, context */
+  R(/\b(?:to|so (?:that )?(?:we|i|they|customers|users|people|clients)(?:\s+can)?)\s+(?:sell|showcase|promote|advertise|book|collect|accept|attract|generate|get more|increase|sign up|register|manage|track|share|display|list|present|inform|educate|launch|market|schedule|find)\b[^.;\n]{0,70}/i,(m,s,e)=>
+    add({area:'purpose',cat:'Purpose',title:'Purpose: '+T.slice(s,trimEnd(T,s,e)),hl:[s,trimEnd(T,s,e)],prio:2,noOverlap:true}));
+  R(/\bfor\s+(?:my|our|the|local|small|young|new)?\s*(?:customers?|clients?|students?|patients?|members?|employees?|staff|teachers?|parents?|visitors?|users?|shoppers?|buyers?|tourists?|readers?|fans?|farmers?|audience|community)\b/i,(m,s,e)=>
+    add({area:'purpose',cat:'Audience',title:'Audience: '+m[0],hl:[s,e],prio:2}));
+  R(/\b(?:my|our|a|the)\s+(?:small\s+|local\s+|new\s+)?(?:bakery|restaurant|cafe|shop|clinic|startup|company|business|agency|school|college|ngo|charity|salon|studio|gym|hotel|consultancy|firm|practice|brand)\b(?:\s+in\s+[A-Z]\w+)?/i,(m,s,e)=>
+    add({area:'purpose',cat:'Context',title:'Business context: '+m[0],hl:[s,e],prio:3,noOverlap:true}));
+
+  /* done, compatibility, accessibility, approval, revisions, aftercare */
+  R(/\b(?:definition of done|acceptance criteria|done when|complete when|success (?:criteria|metrics?|means)|tested on|lighthouse score|loads? (?:in|under) \d+)\b[^.;\n]{0,50}/i,(m,s,e)=>add({area:'done',cat:'Criterion',title:'Acceptance criterion',hl:[s,trimEnd(T,s,e)],prio:1}));
+  R(/\b(?:works?|run|display|look)s?\s+(?:well\s+)?(?:on|in)\s+(?:all\s+)?(?:mobile|phones?|tablets?|desktop|chrome|safari|firefox|edge|ios|android)\b[^.;\n]{0,40}/i,(m,s,e)=>add({area:'done',cat:'Criterion',title:'Compatibility requirement',hl:[s,trimEnd(T,s,e)],prio:1,note:'Which devices and browser versions exactly?'}));
+  R(/\bwcag(?:\s*\d(?:\.\d)?)?(?:\s*(?:aaa|aa|a))?\b/i,(m,s,e)=>add({area:'done',cat:'Criterion',title:'Accessibility standard',hl:[s,e],prio:2}));
+  R(/\b(?:approved? (?:by|from)|approval (?:from|by)|sign[- ]off|signed off by|final say|decision[- ]maker|point of contact)\b(?:\b(?:Dr|Mr|Mrs|Ms|Prof)\.|[^.;\n]){0,40}/i,(m,s,e)=>add({area:'approval',cat:'Responsibility',title:'Approval: '+T.slice(s,trimEnd(T,s,e)),hl:[s,trimEnd(T,s,e)],prio:3}));
+  R(new RegExp('\\b(?:'+NUMW+'|unlimited)\\s+(?:rounds?|revisions?|iterations?)(?:\\s+of\\s+(?:changes|feedback|edits|revisions))?\\b','i'),(m,s,e)=>add({area:'revisions',cat:'Constraint',title:'Revisions included: '+m[0],hl:[s,e],prio:2}));
+  if(!has('revisions'))R(/\b(?:revisions?|rounds? of (?:changes|feedback|edits)|iterations?|tweaks?)\b/i,(m,s,e)=>add({area:'revisions',cat:'Wording',status:'unclear',title:'Revisions mentioned without a number',hl:[s,e],prio:2,note:'“Revisions” with no limit can grow without end.',question:`You mention “${m[0]}”. How many rounds of changes are included, and how quickly can you give feedback?`,qkey:'slot:revisions'}));
+  R(/\b(?:maintenance|maintain|after (?:the )?launch|post[- ]launch|ongoing support|support (?:plan|period)|bug fixes?|warranty|hand[- ]?over|training|updates?)\b/i,(m,s,e)=>{
+    const near=/\d+\s*(?:days?|weeks?|months?|years?)/i.test(T.slice(Math.max(0,s-40),e+40));
+    add(near?{area:'aftercare',cat:'Constraint',title:'Support period mentioned',hl:[s,e],prio:3}
+      :{area:'aftercare',cat:'Wording',status:'unclear',title:'Support or updates mentioned without terms',hl:[s,e],prio:3,note:'Who does it, for how long and at what cost?',question:`You mention “${m[0]}”. Is support or maintenance after launch included, for how long, and who does it?`,qkey:'slot:aftercare'});
+  });
+
+  /* vague wording */
+  const gseen=new Set();
+  for(const [fam,F] of Object.entries(FAMS))R(F.re,(m,s,e)=>{
+    const k=fam+'|'+m[0].toLowerCase();if(gseen.has(k))return;gseen.add(k);
+    add({area:F.area,cat:'Wording',status:'unclear',title:`Vague wording: “${m[0]}”`,hl:[s,e],prio:F.prio,note:F.why,fam});
+  });
+  R(/\b(some|several|a few|a couple of|a couple|many|multiple|various|lots of|a lot of|a number of)\s+(?:(?:main|key|important|basic|other|different|extra|additional)\s+)?(\w+)/i,(m,s,e)=>{
+    if(/^(?:of|more|time|sort|kind|other|days?|weeks?|months?|hours?)$/i.test(m[2]))return;
+    const nn=m[2].toLowerCase();const area=/^(?:pages?|screens?|sections?)$/.test(nn)?'pages':/^(?:features?|functions?|options?|tools?)$/.test(nn)?'features':'other';
+    add({area,cat:'Wording',status:'unclear',title:`Quantity not specified: “${m[0]}”`,hl:[s,e],prio:1,note:'No exact number or list.',question:`You wrote “${m[0]}”. What exact number or list do you have in mind?`,qkey:'q:'+s});
+  });
+
+  /* stated requirement sentences with nothing else found in them */
+  R(/[^.!?\n]+[.!?]?/,(m,s,e)=>{
+    if(!/\b(?:must|has to|have to|needs? to|required|requirement|should|shall)\b/i.test(m[0]))return;
+    let a=s;while(a<e&&/\s/.test(T[a]))a++;const b=trimEnd(T,a,e);if(b-a<8)return;
+    add({area:'other',cat:'Requirement',title:T.slice(a,b).slice(0,140),hl:[a,b],prio:2,noOverlap:true});
+  });
+
+  /* missing decisions */
+  const needsPages=!tfound.length||tfound.some(t=>!NON_SCREEN.includes(t.name));
+  const SLOTS=[
+   ['type','What is being built',1,'The request does not say what kind of deliverable is wanted.','What exactly should I build: a website, a web app, a mobile app, a design, or something else?',true],
+   ['pages','Number and list of pages or screens',1,'No page count or page list is given.','How many pages or screens do you need, and which ones (e.g. Home, About, Contact)?',needsPages],
+   ['features','What it must do (features)',1,'No concrete features or user actions are listed.','What must the product be able to do? Please list the 3–5 most important things a visitor or user can do.',true],
+   ['purpose','Goal and audience',2,'Nothing says why this is needed or who it is for.','What is the main goal of this project, and who will use it?',true],
+   ['content','Who provides text, images and logo',2,'Content ownership is not mentioned.','Who will provide the text, images and logo, you or me, and by when?',true],
+   ['design','Look and feel, brand assets',2,'No colours, brand assets or examples are given.','Do you have a logo, brand colours or example sites you like for the look?',true],
+   ['tech','Platform, hosting and domain',2,'No platform or hosting is stated.','Do you need a particular platform or tool (e.g. WordPress, Shopify), and who arranges hosting and the domain name?',true],
+   ['timeline','Deadline',1,'No date or duration is given.','What is the deadline (a calendar date), and is it fixed or flexible?',true],
+   ['budget','Budget or price',1,'No amount is given.','What budget or price range do you have in mind, and what should it include?',true],
+   ['revisions','Rounds of revisions',2,'The number of change rounds is not stated.','How many rounds of changes are included?',true],
+   ['done','Definition of done',1,'Nothing says how finished work will be judged.','How will we both know it is finished? What must work, on which devices, before you approve?',true],
+   ['approval','Who approves the work',3,'No decision-maker is named.','Who gives the final approval, and who is my day-to-day contact?',true],
+   ['aftercare','Support after launch',3,'Support, updates and maintenance are not mentioned.','Do you need support or updates after launch, and for how long?',true]
+  ];
+  for(const [area,title,prio,note,q,cond] of SLOTS){
+    if(!cond||has(area))continue;
+    add({area,cat:'Decision',status:'missing',title,prio,note,question:q,qkey:'slot:'+area});
+  }
+
+  /* one question per vague-word family */
+  const groups={};
+  for(const f of L)if(f.fam)(groups[f.fam]=groups[f.fam]||[]).push(f);
+  for(const [fam,fs] of Object.entries(groups)){
+    const terms=[...new Map(fs.map(f=>[f.hlText.toLowerCase(),f.hlText])).values()].map(t=>'“'+t+'”');
+    const tt=terms.length>1?terms.slice(0,-1).join(', ')+' and '+terms[terms.length-1]:terms[0];
+    fs[0].question=FAMS[fam].q(tt);fs[0].qkey='slot:'+FAMS[fam].area;
+    if(fam==='time'&&has('timeline')){fs[0].question='';fs[0].qkey='';fs[0].note+=' A date was also given, so no extra question is needed.'}
+  }
+  L.sort((a,b)=>(a.hl?a.hl[0]:1e9)-(b.hl?b.hl[0]:1e9)||AIDX[a.area]-AIDX[b.area]);
+  return L;
+}
+
+function summarize(L){
+  const c=s=>L.filter(f=>f.status===s).length;
+  const blockers=L.filter(f=>f.status!=='confirmed'&&f.prio===1).length;
+  const SA=['type','pages','features','purpose','content','design','tech','timeline','budget','revisions','done','approval','aftercare'];
+  const need=SA.filter(a=>a!=='pages'||L.some(f=>f.area==='pages'));
+  const ready=need.filter(a=>L.some(f=>f.area===a&&f.status==='confirmed')).length;
+  return {confirmed:c('confirmed'),unclear:c('unclear'),missing:c('missing'),blockers,ready,total:need.length,areas:need};
+}
+const short=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s;
+function hlOf(f){return short(f.hlText||'',110)}
+function buildBrief(L,T,dateStr){
+  const out=[];
+  out.push('PROJECT BRIEF (DRAFT)','Prepared: '+dateStr,'Status: Draft for client review. Facts below are quoted from the client’s request. Anything marked “To be confirmed” has NOT been agreed.','');
+  let k=0;
+  for(const [area,label] of AREAS){
+    const fs=L.filter(f=>f.area===area&&f.cat!=='Context');
+    const conf=fs.filter(f=>f.status==='confirmed'),rest=fs.filter(f=>f.status!=='confirmed');
+    if(!fs.length&&(area==='responsibility'||area==='other'))continue;
+    out.push((++k)+'. '+label);
+    for(const f of conf){const h=hlOf(f);out.push('- '+f.title+(h&&!f.title.toLowerCase().includes(h.toLowerCase())?` (“${h}”)`:''))}
+    for(const f of rest){
+      if(f.status==='missing')out.push('- To be confirmed: '+f.title);
+      else{const t=f.title.replace(/^Vague wording: /,'meaning of ');const h=hlOf(f);out.push('- To be confirmed: '+t+(h&&!t.toLowerCase().includes(h.toLowerCase())?` (client wrote “${h}”)`:''))}
+    }
+    if(!fs.length)out.push('- To be confirmed');
+    out.push('');
+  }
+  const ctx=L.filter(f=>f.cat==='Context');
+  if(ctx.length){out.push('Context given by the client');for(const f of ctx)out.push('- '+f.title.replace('Business context: ',''));out.push('')}
+  out.push('SOURCE REQUEST (verbatim)',T.trim());
+  return out.join('\n');
+}
+function buildChecklist(L){
+  const o=['DELIVERABLES CHECKLIST (confirmed items only)',''];
+  const sec=(title,areas,cats)=>{
+    const fs=L.filter(f=>f.status==='confirmed'&&areas.includes(f.area)&&(!cats||cats.includes(f.cat)));
+    if(!fs.length)return;o.push(title);for(const f of fs)o.push('[ ] '+f.title);o.push('');
+  };
+  sec('Build',['type','pages']);
+  sec('Features',['features'],['Feature']);
+  sec('Look, content and assets',['design','content']);
+  sec('Constraints',['tech','timeline','budget','features','revisions','done','other'],['Constraint','Date','Criterion','Requirement']);
+  sec('Responsibilities',['responsibility','approval']);
+  const open=L.filter(f=>f.status!=='confirmed').sort((a,b)=>a.prio-b.prio);
+  if(open.length){o.push('BLOCKED UNTIL THE CLIENT ANSWERS (To be confirmed)');
+    for(const f of open)o.push('[ ] '+f.title.replace(/^Vague wording: /,'Meaning of '));}
+  return o.join('\n').trim();
+}
+function buildQuestions(L,all,limit=8){
+  const cand=L.filter(f=>f.question&&f.status!=='confirmed')
+    .sort((a,b)=>(a.prio-b.prio)||((a.quote?0:1)-(b.quote?0:1))||(AIDX[a.area]-AIDX[b.area]));
+  const map=new Map();
+  for(const f of cand){const k=f.qkey||f.id;if(map.has(k)){map.get(k).prio=Math.min(map.get(k).prio,f.prio)}else map.set(k,{q:f.question,prio:f.prio,ai:AIDX[f.area]})}
+  const list=[...map.values()].sort((a,b)=>a.prio-b.prio||a.ai-b.ai);
+  const shown=all?list:list.slice(0,limit);
+  const lines=['Hi, thanks for the details. Before I start, a few quick questions so we agree on the same thing:',''];
+  shown.forEach((x,i)=>lines.push(`${i+1}. ${x.q}`));
+  lines.push('','Once I have these I’ll send a short written brief for you to approve.');
+  return {text:lines.join('\n'),total:list.length,shown:shown.length};
+}
+/*ENGINE_END*/
+
+if(typeof document!=='undefined'){
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SAMPLES=[
+ 'Build a modern website quickly.',
+ 'Hi! I run a small bakery in Pune and need a website for it. Should look modern and clean, with some pages like Home, About, Menu and Contact. Customers should be able to order cakes online and pay with UPI. I\'ll send the photos and logo. Budget is around ₹25,000. Need it ASAP, ideally before Diwali. Please make it easy to update, etc.',
+ 'Please build a 5-page website for my physiotherapy clinic (Home, About, Services, Pricing, Contact) in WordPress by 15 March. It needs an appointment booking form and a contact form, and must work on mobile. I will provide the logo and all text; you handle hosting. Budget: $1,200. Two rounds of revisions. The final version is approved by Dr. Rao.',
+ 'Build a modern website for my bakery. It should show our products and let customers contact us. Make it simple and finish ASAP.',
+ 'We need a 6-page website for our law firm (Home, Practice Areas, Attorneys, Contact) by 30 November. Make it look prestigious and trustworthy.'
+];
+const LABEL={confirmed:'✓ Confirmed',unclear:'? Unclear',missing:'○ Missing'};
+let cur=null,filter='all';
+const words=t=>(t.trim().match(/\S+/g)||[]).length;
+const grow=el=>{el.style.height='auto';el.style.height=Math.min(el.scrollHeight+4,640)+'px'};
+function toast(m){const t=$('#toast');t.textContent=m;t.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.opacity=0,2000)}
+
+/* ---------- Theme Switcher Logic ---------- */
+const THEME_NAMES={midnight:'Night',nordic:'Light',editorial:'Paper'};
+function applyTheme(theme, notify=false){
+  document.documentElement.setAttribute('data-theme',theme);
+  document.querySelectorAll('[data-set-theme]').forEach(b=>{
+    b.setAttribute('aria-pressed', b.dataset.setTheme === theme ? 'true' : 'false');
+  });
+  try{localStorage.setItem('briefready_theme',theme)}catch(e){}
+  if(notify) toast('Theme switched to ' + (THEME_NAMES[theme] || theme));
+}
+applyTheme(document.documentElement.getAttribute('data-theme') || 'nordic', false);
+document.querySelectorAll('[data-set-theme]').forEach(btn=>{
+  btn.addEventListener('click', ()=>applyTheme(btn.dataset.setTheme, true));
+});
+
+/* ---------- Analysis & Rendering ---------- */
+function run(){
+  const text=$('#req').value;
+  if(!text.trim()){toast('Paste a client request first');$('#req').focus();return}
+  cur={text,L:analyze(text)};$('#allq').checked=false;filter='all';$('#results').hidden=false;render();
+  $('#sum').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function render(){
+  const {text,L}=cur,S=summarize(L);
+  $('#sum').innerHTML=`<div class="stat s-confirmed"><b data-count="${S.confirmed}">0</b> Confirmed</div><div class="stat s-unclear"><b data-count="${S.unclear}">0</b> Unclear</div><div class="stat s-missing"><b data-count="${S.missing}">0</b> Missing</div><div class="verdict">${S.blockers?`<strong>${S.blockers} high-priority blocker${S.blockers>1?'s':''} detected.</strong> Send the ranked questions below before quoting.`:'<strong>Core quote parameters are confirmed.</strong> Review any remaining unclear wording.'}</div>`;
+  const pct=Math.round(S.ready/S.total*100);
+  $('#sum').insertAdjacentHTML('beforeend',`<div class="meter"><div class="mtop"><span>Scope Readiness Score (${pct}%)</span><b><span id="mval">0</span> of ${S.total} decision areas confirmed</b></div><div class="mbar" role="progressbar" aria-valuemin="0" aria-valuemax="${S.total}" aria-valuenow="${S.ready}"><i id="mfill"></i></div><p class="mnote">${pct>=80?'High readiness — safe to prepare a formal quote and start.':pct>=40?'Partial readiness — clarify the flagged gaps before locking scope.':'Low readiness — too many unstated decisions to quote safely.'}</p></div>`);
+  requestAnimationFrame(()=>{$('#mfill').style.width=pct+'%';countUp($('#mval'),S.ready)});
+  $('#sum').querySelectorAll('.stat b').forEach(b=>countUp(b,+b.dataset.count));
+  renderMatrix(S.areas);renderOrig();renderTabs();renderList();fillOutputs();watch();
+}
+function renderMatrix(areas){
+  const map=Object.fromEntries(AREAS);
+  $('#matrix').innerHTML=areas.map(a=>{
+    const fs=cur.L.filter(f=>f.area===a);
+    const hasOk=fs.some(f=>f.status==='confirmed');
+    const hasWarn=fs.some(f=>f.status==='unclear');
+    const cls=hasOk?'ok':(hasWarn?'warn':'miss');
+    const ico=hasOk?'✓':(hasWarn?'?':'○');
+    return `<button class="m-cell ${cls}" data-area="${a}" title="Jump to ${map[a]}"><span>${esc(map[a])}</span><span>${ico}</span></button>`;
+  }).join('');
+}
+function renderOrig(){
+  const {text,L}=cur;
+  const spans=L.filter(f=>f.hl&&f.status!=='missing').map(f=>({s:f.hl[0],e:f.hl[1],f})).sort((a,b)=>a.s-b.s||(b.e-b.s)-(a.e-a.s));
+  const marks=[];
+  for(const sp of spans){const last=marks[marks.length-1];
+    if(last&&sp.s<last.e){if(sp.e<=last.e)last.ids.push(sp.f.id);continue}
+    marks.push({s:sp.s,e:sp.e,ids:[sp.f.id],st:sp.f.status})}
+  let html='',p=0;
+  for(const m of marks){html+=esc(text.slice(p,m.s))+`<mark class="${m.st==='confirmed'?'c':'u'}" data-f="${m.ids.join(' ')}" tabindex="0" role="button">${esc(text.slice(m.s,m.e))}</mark>`;p=m.e}
+  html+=esc(text.slice(p));$('#orig').innerHTML=html;
+}
+function renderTabs(){
+  const S=summarize(cur.L);const defs=[['all','All Items',cur.L.length],['confirmed','✓ Confirmed',S.confirmed],['unclear','? Unclear',S.unclear],['missing','○ Missing',S.missing]];
+  $('#tabs').innerHTML=defs.map(d=>`<button class="tab" data-t="${d[0]}" aria-pressed="${filter===d[0]}">${d[1]} (${d[2]})</button>`).join('');
+  const terms=[...new Set(cur.L.filter(f=>f.cat==='Wording'&&f.fam).map(f=>'“'+f.hlText+'”'))];
+  $('#vague').innerHTML=terms.length?`<b>Vague words flagged:</b> ${terms.map(esc).join(', ')}`:'';
+}
+function card(f,i){
+  const q=f.quote?`<blockquote>${f.qpre?'…':''}${esc(f.quote)}${f.qpost?'…':''}</blockquote>`:'<p class="none">Not stated anywhere in the client message.</p>';
+  return `<article class="fi s-${f.status}" data-id="${f.id}" data-farea="${f.area}" style="--i:${i||0}"><header><span class="badge s-${f.status}">${LABEL[f.status]}</span><h3>${esc(f.title)}</h3><span class="cat">${esc(f.cat)} · ${esc(AREAS[AIDX[f.area]][1])}</span></header>${q}${f.note?`<p class="note">${esc(f.note)}</p>`:''}</article>`;
+}
+function renderList(){
+  const order=['confirmed','unclear','missing'],names={confirmed:'✓ Confirmed — Explicitly stated by the client',unclear:'? Unclear — Ambiguous or conflicting wording',missing:'○ Missing — Unstated decisions (To be confirmed)'};
+  let h='';
+  for(const st of order){if(filter!=='all'&&filter!==st)continue;
+    const fs=cur.L.filter(f=>f.status===st);if(!fs.length)continue;
+    if(st==='missing')fs.sort((a,b)=>a.prio-b.prio||AIDX[a.area]-AIDX[b.area]);
+    h+=`<div class="grp">${names[st]}</div>`+fs.map(card).join('');}
+  $('#list').innerHTML=h||'<p class="none">No items in this filter view.</p>';
+}
+function fillOutputs(){
+  const d=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  $('#brief').value=buildBrief(cur.L,cur.text,d);$('#check').value=buildChecklist(cur.L);
+  const q=buildQuestions(cur.L,$('#allq').checked);$('#qs').value=q.text;
+  $('#moreq').textContent=q.total>8?`(+${q.total-8} lower priority)`:'';
+  ['brief','check','qs'].forEach(id=>grow($('#'+id)));
+}
+function flash(el){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
+function copyFrom(id,btn){
+  const el=$('#'+id);const done=()=>{const o=btn.textContent;btn.textContent='Copied ✓';setTimeout(()=>btn.textContent=o,1500)};
+  const fb=()=>{el.focus();el.select();try{document.execCommand('copy')?done():toast('Press Ctrl/⌘+C to copy')}catch(e){toast('Press Ctrl/⌘+C to copy')}};
+  try{navigator.clipboard.writeText(el.value).then(done,fb)}catch(e){fb()}
+}
+
+$('#go').onclick=run;
+$('#clear').onclick=()=>{$('#req').value='';$('#count').textContent='0 words';$('#results').hidden=true;document.querySelectorAll('.sample-btn').forEach(x=>x.classList.remove('active'));$('#req').focus()};
+$('#req').addEventListener('input',e=>{$('#count').textContent=words(e.target.value)+' words'});
+$('#req').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')run()});
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.sample-btn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  $('#req').value=SAMPLES[+b.dataset.s];
+  $('#count').textContent=words($('#req').value)+' words';
+  run();
+});
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copyFrom(b.dataset.copy,b));
+$('#allq').onchange=fillOutputs;
+$('#fillreply').onclick=()=>{
+  $('#reply').value='5 pages: Home, Menu, About, Gallery, Contact. Deadline 20 December. Budget ₹35,000. I will send all photos and text.';
+  $('#reply').focus();
+};
+$('#addreply').onclick=()=>{const r=$('#reply').value.trim();if(!r){toast('Paste the client’s reply first');$('#reply').focus();return}
+  $('#req').value=cur.text.replace(/\s+$/,'')+'\n\nClient reply: '+r;$('#reply').value='';$('#count').textContent=words($('#req').value)+' words';run();toast('Client reply merged & re-analyzed!')};
+$('#tabs').addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){filter=t.dataset.t;renderTabs();renderList()}});
+$('#matrix').addEventListener('click',e=>{const b=e.target.closest('[data-area]');if(!b)return;
+  if(filter!=='all'){filter='all';renderTabs();renderList()}
+  const target=document.querySelector(`.fi[data-farea="${b.dataset.area}"]`);
+  if(target){target.scrollIntoView({behavior:'smooth',block:'center'});flash(target);target.classList.add('hot');setTimeout(()=>target.classList.remove('hot'),1600)}
+});
+['brief','check','qs'].forEach(id=>$('#'+id).addEventListener('input',e=>grow(e.target)));
+function jump(ids){const c=document.querySelector(`.fi[data-id="${ids[0]}"]`);if(!c)return;
+  if(filter!=='all'){filter='all';renderTabs();renderList()}
+  const c2=document.querySelector(`.fi[data-id="${ids[0]}"]`);c2.scrollIntoView({behavior:'smooth',block:'center'});flash(c2);c2.classList.add('hot');setTimeout(()=>c2.classList.remove('hot'),1600)}
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function countUp(el,to,ms=750){if(!el)return;if(reduce||!to){el.textContent=to;return}const t0=performance.now();
+  const step=t=>{const k=Math.min(1,(t-t0)/ms);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+const rio='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');
+  t.querySelectorAll('[data-count]').forEach(x=>countUp(x,+x.dataset.count,1000));rio.unobserve(t)}),{threshold:.12}):null;
+function watch(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>{
+  if(el.dataset.d)el.style.transitionDelay=el.dataset.d+'ms';rio?rio.observe(el):el.classList.add('in')})}
+watch();
+
+let lastY=scrollY,tick=false;
+function onScroll(){const y=scrollY,h=document.documentElement.scrollHeight-innerHeight,nav=$('.nav');
+  $('#prog').style.width=(h>0?y/h*100:0)+'%';
+  if(y>lastY+6&&y>140)nav.classList.add('hide');else if(y<lastY-6||y<60)nav.classList.remove('hide');
+  $('#totop').classList.toggle('show',y>650);
+  if(!reduce)document.querySelectorAll('.glow').forEach((b,i)=>b.style.transform=`translateY(${Math.round(y*(0.14+i*0.08))}px)`);
+  lastY=y;tick=false}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+$('#totop').onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+if('IntersectionObserver' in window){const links=[...document.querySelectorAll('.nav a.l')];
+  const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-35% 0px -60% 0px'});
+  ['tool','why','how','arch'].forEach(id=>spy.observe(document.getElementById(id)))}
+
+$('#copyall').onclick=()=>{const t=['brief','check','qs'].map(id=>$('#'+id).value).join('\n\n========================================\n\n');
+  try{navigator.clipboard.writeText(t).then(()=>toast('Copied Brief, Checklist & Questions'),()=>toast('Use individual Copy buttons'))}catch(e){toast('Use individual Copy buttons')}};
+
+$('#dltxt').onclick=()=>{
+  const t=['brief','check','qs'].map(id=>$('#'+id).value).join('\n\n========================================\n\n');
+  const blob=new Blob([t],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='BriefReady_Verified_Brief.txt';a.click();
+  toast('Downloaded BriefReady_Verified_Brief.txt');
+};
+
+(function(){const el=$('#typed'),pl=$('#pills');const txt='Build a modern website quickly.';
+  const fin='Build a <mark class="u">modern</mark> <mark class="c">website</mark> <mark class="u">quickly</mark>.';
+  const pills=[['c','✓ website · Confirmed'],['u','? “modern” · Unclear'],['u','? “quickly” · Unclear'],['m','○ pages · Missing'],['m','○ deadline · Missing'],['m','○ budget · Missing']];
+  const showAll=()=>{el.innerHTML=fin;pl.innerHTML=pills.map(p=>`<span class="pill ${p[0]}" style="animation:none">${p[1]}</span>`).join('')};
+  if(reduce){showAll();return}
+  const run=()=>{pl.innerHTML='';let i=0;el.innerHTML='<span class="cur"></span>';
+    const t=setInterval(()=>{i++;el.innerHTML=txt.slice(0,i).replace(/&/g,'&amp;')+'<span class="cur"></span>';
+      if(i>=txt.length){clearInterval(t);setTimeout(()=>{el.innerHTML=fin;pills.forEach((p,k)=>setTimeout(()=>pl.insertAdjacentHTML('beforeend',`<span class="pill ${p[0]}">${p[1]}</span>`),k*300));
+        setTimeout(run,pills.length*300+4200)},400)}},55)};
+  run()})();
+$('#orig').addEventListener('click',e=>{const m=e.target.closest('mark');if(m)jump(m.dataset.f.split(' '))});
+$('#orig').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('mark'))jump(e.target.dataset.f.split(' '))});
+$('#list').addEventListener('click',e=>{const c=e.target.closest('.fi');if(!c)return;const m=document.querySelector(`mark[data-f~="${c.dataset.id}"]`);if(m){m.scrollIntoView({block:'nearest',behavior:'smooth'});flash(m)}});
+}
+</script>
+</body>
+</html>
